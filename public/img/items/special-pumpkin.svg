@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="special-pumpkin">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF4EE"/>
+      <stop offset="1" stop-color="#EBD7CB"/>
+    </linearGradient>
+    <radialGradient id="plate" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F6E9E0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#7B5444" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <ellipse cx="200" cy="158" rx="150" ry="110" fill="url(#plate)" filter="url(#soft)"/>
+  <ellipse cx="200" cy="158" rx="150" ry="110" fill="none" stroke="#B9A395" stroke-opacity="0.35" stroke-width="2"/>
+  
+    <path d="M200 70 q -8 -14 0 -28 q 8 -14 0 -28" fill="none" stroke="#C9A793" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(200,172)">
+      <ellipse cx="0" cy="34" rx="92" ry="18" fill="#C9905E" opacity="0.3"/>
+      
+        <g transform="translate(-54,6)">
+          <rect x="0" y="0" width="58" height="46" rx="22" fill="#C9905E"/>
+          <path d="M0 23 a29 23 0 0 1 58 0Z" fill="#D9A063"/>
+          <path d="M8 14 C20 4 38 4 50 14 C38 20 20 20 8 14Z" fill="#F2D9A6"/>
+          <path d="M14 30 q14 -8 30 0" stroke="#5C3D31" stroke-width="2.5" fill="none" opacity="0.4"/>
+        </g>
+        <g transform="translate(40,6)">
+          <rect x="0" y="0" width="58" height="46" rx="22" fill="#C9905E"/>
+          <path d="M0 23 a29 23 0 0 1 58 0Z" fill="#D9A063"/>
+          <path d="M8 14 C20 4 38 4 50 14 C38 20 20 20 8 14Z" fill="#F2D9A6"/>
+          <path d="M14 30 q14 -8 30 0" stroke="#5C3D31" stroke-width="2.5" fill="none" opacity="0.4"/>
+        </g>
+        <g transform="translate(-54,-40)">
+          <rect x="0" y="0" width="58" height="46" rx="22" fill="#C9905E"/>
+          <path d="M0 23 a29 23 0 0 1 58 0Z" fill="#D9A063"/>
+          <path d="M8 14 C20 4 38 4 50 14 C38 20 20 20 8 14Z" fill="#F2D9A6"/>
+          <path d="M14 30 q14 -8 30 0" stroke="#5C3D31" stroke-width="2.5" fill="none" opacity="0.4"/>
+        </g>
+        <g transform="translate(40,-40)">
+          <rect x="0" y="0" width="58" height="46" rx="22" fill="#C9905E"/>
+          <path d="M0 23 a29 23 0 0 1 58 0Z" fill="#D9A063"/>
+          <path d="M8 14 C20 4 38 4 50 14 C38 20 20 20 8 14Z" fill="#F2D9A6"/>
+          <path d="M14 30 q14 -8 30 0" stroke="#5C3D31" stroke-width="2.5" fill="none" opacity="0.4"/>
+        </g>
+    </g>
+</svg>

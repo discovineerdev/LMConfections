@@ -1,0 +1,25 @@
+<header class="site-header">
+  <div class="container nav">
+    <a href="/" class="brand" aria-label="<%= business.name %> home">
+      <img src="/img/logo.svg" alt="<%= business.name %> logo" />
+      <span class="brand-name">LM<span class="script" style="font-size:.85em"> Confections</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a></li>
+      <li><a href="/menu" class="<%= currentPath === '/menu' ? 'active' : '' %>">Menu</a></li>
+      <li><a href="/gallery" class="<%= currentPath === '/gallery' ? 'active' : '' %>">Gallery</a></li>
+      <li><a href="/about" class="<%= currentPath === '/about' ? 'active' : '' %>">Our Story</a></li>
+      <li><a href="/contact" class="<%= currentPath === '/contact' ? 'active' : '' %>">Contact</a></li>
+      <li><a href="/order" class="btn btn-primary">Order Now</a></li>
+    </ul>
+    <a href="/admin" class="admin-link" aria-label="Owner login" title="Owner login">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+    </a>
+  </div>
+</header>

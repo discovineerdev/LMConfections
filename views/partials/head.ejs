@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <%
+    var pageTitle = (typeof title !== 'undefined' && title) ? (title + ' · ' + business.name) : business.name;
+    var pageDesc = (typeof metaDescription !== 'undefined' && metaDescription) ? metaDescription : settings.meta_description;
+    var ogImage = (settings.site_url || '').replace(/\/$/, '') + '/img/og-image.svg';
+  %>
+  <title><%= pageTitle %></title>
+  <meta name="description" content="<%= pageDesc %>" />
+  <link rel="canonical" href="<%= canonical %>" />
+  <meta name="theme-color" content="#EBD7CB" />
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+
+  <!-- Open Graph / social link previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="<%= business.name %>" />
+  <meta property="og:title" content="<%= pageTitle %>" />
+  <meta property="og:description" content="<%= pageDesc %>" />
+  <meta property="og:url" content="<%= canonical %>" />
+  <meta property="og:image" content="<%= ogImage %>" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="<%= pageTitle %>" />
+  <meta name="twitter:description" content="<%= pageDesc %>" />
+  <meta name="twitter:image" content="<%= ogImage %>" />
+
+  <!-- Structured data: LocalBusiness / Bakery (helps Google show hours, address, etc.) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "<%= business.name %>",
+    "description": "<%= settings.meta_description %>",
+    "url": "<%= (settings.site_url || '').replace(/\/$/, '') %>",
+    "image": "<%= ogImage %>",
+    "priceRange": "<%= settings.price_range %>"<% if (business.email) { %>,
+    "email": "<%= business.email %>"<% } %><% if (business.phone) { %>,
+    "telephone": "<%= business.phone %>"<% } %><% if (fullAddress) { %>,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "<%= settings.street %>",
+      "addressLocality": "<%= settings.city %>",
+      "addressRegion": "<%= settings.region %>",
+      "postalCode": "<%= settings.postal_code %>",
+      "addressCountry": "<%= settings.country %>"
+    }<% } %><% var sameAs = [settings.instagram_url, settings.facebook_url, settings.google_business_url].filter(Boolean); if (sameAs.length) { %>,
+    "sameAs": <%- JSON.stringify(sameAs) %><% } %>
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Our own stylesheet first (same-origin, render-critical) so layout isn't
+       blocked waiting on the Google Fonts request. -->
+  <link rel="stylesheet" href="/css/style.css" />
+  <!-- Trimmed to only the weights actually used (smaller font payload).
+       display=swap renders text immediately in a fallback while fonts load. -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Dancing+Script:wght@600&family=Jost:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>

@@ -1,0 +1,40 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<section class="section section-blush" style="padding-bottom:2rem">
+  <div class="container section-head reveal in">
+    <span class="eyebrow">Your privacy matters</span>
+    <h1>Privacy Policy</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container" style="max-width:780px">
+    <p style="color:var(--muted)">Last updated <%= new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' }) %>.</p>
+
+    <h3>What we collect</h3>
+    <p>When you visit <%= business.name %>, and only if you accept analytics cookies, we collect basic, privacy-respecting information to understand how our site is used:</p>
+    <ul style="color:var(--muted);line-height:1.9">
+      <li>Pages you view and when</li>
+      <li>The website or app that referred you (e.g. Google, Instagram)</li>
+      <li>Your approximate location (city/region), derived from your IP address — never a precise or street-level location</li>
+      <li>Your device type and browser</li>
+    </ul>
+    <p>If you submit an order request, contact message, or newsletter signup, we store the information you provide (such as your name and email) so we can respond to you. If you've accepted analytics, we may associate your past visits on this device with that email so we can serve you better.</p>
+
+    <h3>What we don't do</h3>
+    <p>We don't sell your information, we don't use it for advertising networks, and we don't collect precise GPS location. Analytics are stored on our own server — not shared with third-party trackers.</p>
+
+    <h3>Cookies</h3>
+    <p>We use a small number of cookies: one to remember your cookie choice, one anonymous ID for analytics (only if you accept), and one to keep the owner logged in to the admin area. You can decline analytics cookies and the site will work exactly the same.</p>
+
+    <h3>Your choices</h3>
+    <p>You can decline analytics at any time using the cookie banner, or by clearing cookies in your browser. To request deletion of any information you've submitted, just email us at <a href="mailto:<%= business.email %>"><%= business.email %></a>.</p>
+
+    <div style="margin-top:2rem">
+      <form method="POST" action="/consent" style="display:inline">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="choice" value="yes"><button class="btn btn-primary btn-sm" type="submit">Accept analytics</button></form>
+      <form method="POST" action="/consent" style="display:inline;margin-left:.5rem">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="choice" value="no"><button class="btn btn-ghost btn-sm" type="submit">Decline analytics</button></form>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

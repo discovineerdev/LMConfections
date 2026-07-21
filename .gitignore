@@ -1,0 +1,20 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+public/uploads/*
+!public/uploads/.gitkeep
+*.log
+.DS_Store
+
+# TEMPORARY - override the !.env.example un-ignore above.
+# This file appears to contain real values, not placeholders
+# (SESSION_SECRET/ADMIN_PASSWORD/ADMIN_EMAIL look real-length, not
+# placeholder text). Excluded pending Chris's confirmation - see
+# DevelopmentSoul Project Library > LM Confections. Remove this override
+# only after replacing the real values with actual placeholders.
+.env.example

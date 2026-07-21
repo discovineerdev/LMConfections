@@ -1,0 +1,44 @@
+<%- include('layout-head') %>
+<h1>Photo Feed</h1>
+<p style="color:var(--muted)">An Instagram-style grid on your homepage. Upload photos of your bakes; each can link to a real Instagram post.</p>
+
+<div class="panel">
+  <div class="panel-head"><h2>Add a photo</h2></div>
+  <div class="panel-body">
+    <form method="POST" action="/admin/instagram/new" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="form-grid">
+        <div class="field full"><label>Upload photo</label><input type="file" name="imageFile" accept="image/*" /><div class="help">JPG/PNG/WEBP up to 5MB. Or use an illustration key below.</div></div>
+        <div class="field"><label>…or illustration key / path</label><input name="image" placeholder="treat-macaron" /></div>
+        <div class="field"><label>Sort order</label><input type="number" name="sort_order" value="0" /></div>
+        <div class="field full"><label>Caption</label><input name="caption" placeholder="Fresh sourdough, just out of the oven" /></div>
+        <div class="field full"><label>Link (optional Instagram post URL)</label><input name="link" placeholder="https://instagram.com/p/..." /></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Add Photo</button>
+    </form>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Current photos</h2></div>
+  <div class="panel-body">
+    <% if (posts.length) { %>
+      <div class="insta-grid">
+        <% posts.forEach(function(post){
+          var img = post.image ? (post.image.indexOf('/')===0 ? post.image : '/img/items/'+post.image+'.svg') : '/img/items/treat-macaron.svg';
+        %>
+          <div style="position:relative">
+            <img src="<%= img %>" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px" />
+            <form method="POST" action="/admin/instagram/<%= post.id %>/delete" onsubmit="return confirm('Delete this photo?')" style="position:absolute;top:6px;right:6px">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="btn btn-danger btn-sm" type="submit" style="padding:.2rem .5rem">&times;</button>
+            </form>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <p style="color:var(--muted)">No photos yet.</p>
+    <% } %>
+  </div>
+</div>
+<%- include('layout-foot') %>

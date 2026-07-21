@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Order #<%= o.id %> · <%= business.name %></title>
+  <style>
+    @page { margin: 18mm; }
+    body { font-family: Georgia, serif; color:#2b2b2b; max-width:600px; margin:2rem auto; padding:0 1rem; }
+    h1 { font-size:1.6rem; margin:0 0 .2rem; }
+    .muted { color:#777; }
+    .row { display:flex; justify-content:space-between; padding:.5rem 0; border-bottom:1px solid #eee; }
+    .row .k { color:#777; }
+    .notes { margin-top:1rem; padding:1rem; background:#faf6f2; border-radius:8px; white-space:pre-wrap; }
+    .print-btn { margin-top:1.5rem; }
+    @media print { .print-btn { display:none; } }
+    button { font:inherit; padding:.6rem 1.2rem; border-radius:8px; border:1px solid #ccc; background:#fff; cursor:pointer; }
+  </style>
+</head>
+<body onload="window.focus()">
+  <h1>🧁 <%= business.name %> — Order Ticket</h1>
+  <p class="muted">Order #<%= o.id %> · received <%= o.created_at %></p>
+  <div class="row"><span class="k">Customer</span><span><%= o.name %></span></div>
+  <div class="row"><span class="k">Email</span><span><%= o.email %></span></div>
+  <% if (o.phone) { %><div class="row"><span class="k">Phone</span><span><%= o.phone %></span></div><% } %>
+  <div class="row"><span class="k">Item</span><span><%= o.item || 'Custom request' %></span></div>
+  <% if (o.quantity) { %><div class="row"><span class="k">Quantity / size</span><span><%= o.quantity %></span></div><% } %>
+  <% if (o.needed_date) { %><div class="row"><span class="k">Needed by</span><span><strong><%= o.needed_date %></strong></span></div><% } %>
+  <div class="row"><span class="k">Status</span><span><%= o.status %></span></div>
+  <% if (o.details) { %><div class="notes"><strong>Notes:</strong><br><%= o.details %></div><% } %>
+  <div class="print-btn"><button onclick="window.print()">🖨️ Print this ticket</button></div>
+</body>
+</html>

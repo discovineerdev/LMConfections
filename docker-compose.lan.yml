@@ -1,0 +1,33 @@
+# ─────────────────────────────────────────────────────────────
+# LAN TESTING — open the site from other devices on your home
+# network (e.g. a tablet) BEFORE going live on the internet.
+#
+# This is a STANDALONE compose file (use it on its own, not merged):
+#
+#   docker compose -f docker-compose.lan.yml up -d --build
+#   docker compose -f docker-compose.lan.yml exec web npm run seed   # first time
+#
+# Then on the tablet, browse to:  http://<this-computer's-IP>:3000
+# Find the IP with:  npm run whoami
+#
+# It exposes the app on your whole LAN and turns OFF "Secure" cookies so the
+# owner login works over plain http (no HTTPS yet). No Cloudflare tunnel here.
+# When ready to go public, switch to:  docker compose up -d  (uses the main
+# docker-compose.yml — localhost-only + tunnel).
+# ─────────────────────────────────────────────────────────────
+services:
+  web:
+    build: .
+    container_name: lm-confections
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - COOKIE_SECURE=false
+    # Listen on ALL interfaces so the tablet/phone on your network can reach it.
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+      - ./public/uploads:/app/public/uploads

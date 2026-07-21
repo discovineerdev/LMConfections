@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="treat-macaron">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF4EE"/>
+      <stop offset="1" stop-color="#EBD7CB"/>
+    </linearGradient>
+    <radialGradient id="plate" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F6E9E0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#7B5444" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <ellipse cx="200" cy="158" rx="150" ry="110" fill="url(#plate)" filter="url(#soft)"/>
+  <ellipse cx="200" cy="158" rx="150" ry="110" fill="none" stroke="#B9A395" stroke-opacity="0.35" stroke-width="2"/>
+  
+    <g transform="translate(200,168)">
+      
+        <g transform="translate(-92,10)">
+          <ellipse cx="0" cy="34" rx="34" ry="9" fill="#C9A793" opacity="0.3"/>
+          <path d="M-30 0 q0 -22 30 -22 q30 0 30 22Z" fill="#F0C6C0"/>
+          <rect x="-30" y="0" width="60" height="12" rx="3" fill="#FFFFFF"/>
+          <path d="M-30 12 q0 22 30 22 q30 0 30 -22Z" fill="#D98C8C" opacity="0.85"/>
+        </g>
+        <g transform="translate(-30,10)">
+          <ellipse cx="0" cy="34" rx="34" ry="9" fill="#C9A793" opacity="0.3"/>
+          <path d="M-30 0 q0 -22 30 -22 q30 0 30 22Z" fill="#F0DC9A"/>
+          <rect x="-30" y="0" width="60" height="12" rx="3" fill="#FFFFFF"/>
+          <path d="M-30 12 q0 22 30 22 q30 0 30 -22Z" fill="#C9905E" opacity="0.85"/>
+        </g>
+        <g transform="translate(30,10)">
+          <ellipse cx="0" cy="34" rx="34" ry="9" fill="#C9A793" opacity="0.3"/>
+          <path d="M-30 0 q0 -22 30 -22 q30 0 30 22Z" fill="#A7B59A"/>
+          <rect x="-30" y="0" width="60" height="12" rx="3" fill="#FFFFFF"/>
+          <path d="M-30 12 q0 22 30 22 q30 0 30 -22Z" fill="#7E9070" opacity="0.85"/>
+        </g>
+        <g transform="translate(92,10)">
+          <ellipse cx="0" cy="34" rx="34" ry="9" fill="#C9A793" opacity="0.3"/>
+          <path d="M-30 0 q0 -22 30 -22 q30 0 30 22Z" fill="#E0C4B5"/>
+          <rect x="-30" y="0" width="60" height="12" rx="3" fill="#FFFFFF"/>
+          <path d="M-30 12 q0 22 30 22 q30 0 30 -22Z" fill="#C9A793" opacity="0.85"/>
+        </g>
+    </g>
+</svg>

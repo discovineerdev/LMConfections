@@ -1,0 +1,60 @@
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+  <p class="cookie-text">
+    We use a few privacy-friendly cookies to understand how our site is used and improve it.
+    These are optional — the site works fully either way, and nothing is loaded until you choose.
+    See our <a href="/privacy">Privacy Policy</a>.
+  </p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-ghost btn-sm cookie-btn" data-consent="no">Decline</button>
+    <button type="button" class="btn btn-primary btn-sm cookie-btn" data-consent="yes">Accept</button>
+  </div>
+</div>
+<script>
+(function () {
+  var banner = document.getElementById('cookie-banner');
+  if (!banner) return;
+
+  function consentValue() {
+    var parts = document.cookie.split('; ');
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].indexOf('lm_consent=') === 0) {
+        return parts[i].substring('lm_consent='.length);
+      }
+    }
+    return null;
+  }
+
+  // Show the banner only if the visitor has not made a choice yet.
+  if (consentValue() === null) {
+    banner.hidden = false;
+  } else {
+    banner.hidden = true;
+  }
+
+  function choose(choice) {
+    // 1) Write the cookie immediately so the banner never returns, regardless
+    //    of network speed. 1 year, root path, lax, secure on https.
+    var secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = 'lm_consent=' + choice + '; Max-Age=31536000; Path=/; SameSite=Lax' + secure;
+    // 2) Hide the banner now.
+    banner.hidden = true;
+    banner.style.display = 'none';
+    // 3) Inform the server (best effort). No reload — analytics simply begins
+    //    on the visitor's next page view once consent is 'yes'.
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', '/consent', true);
+      xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+      xhr.withCredentials = true;
+      xhr.send('choice=' + encodeURIComponent(choice));
+    } catch (e) { /* cookie already set; ignore */ }
+  }
+
+  var buttons = banner.querySelectorAll('[data-consent]');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function () {
+      choose(this.getAttribute('data-consent'));
+    });
+  }
+})();
+</script>

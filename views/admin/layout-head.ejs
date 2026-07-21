@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> · LM Confections Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="a-brand">
+        <img src="/img/logo.svg" alt="" />
+        <b>LM Admin</b>
+      </div>
+      <ul class="admin-nav">
+        <li><a href="/admin" class="<%= currentPath === '/admin' ? 'active' : '' %>">📊 Dashboard</a></li>
+        <li><a href="/admin/analytics" class="<%= currentPath.indexOf('/admin/analytics')===0 ? 'active' : '' %>">📈 Analytics</a></li>
+        <li><a href="/admin/menu" class="<%= currentPath.indexOf('/admin/menu')===0 ? 'active' : '' %>">🧁 Menu</a></li>
+        <li><a href="/admin/orders" class="<%= currentPath.indexOf('/admin/orders')===0 ? 'active' : '' %>">📥 Orders</a></li>
+        <li><a href="/admin/contacts" class="<%= currentPath.indexOf('/admin/contacts')===0 ? 'active' : '' %>">✉️ Messages</a></li>
+        <li><a href="/admin/testimonials" class="<%= currentPath.indexOf('/admin/testimonials')===0 ? 'active' : '' %>">⭐ Reviews</a></li>
+        <li><a href="/admin/instagram" class="<%= currentPath.indexOf('/admin/instagram')===0 ? 'active' : '' %>">📷 Photo Feed</a></li>
+        <li><a href="/admin/subscribers" class="<%= currentPath.indexOf('/admin/subscribers')===0 ? 'active' : '' %>">✉️ Newsletter</a></li>
+        <li><a href="/admin/faqs" class="<%= currentPath.indexOf('/admin/faqs')===0 ? 'active' : '' %>">❓ FAQs</a></li>
+        <li><a href="/admin/settings" class="<%= currentPath==='/admin/settings' ? 'active' : '' %>">🌐 Site Settings</a></li>
+        <li><a href="/admin/account" class="<%= currentPath==='/admin/account' ? 'active' : '' %>">⚙️ Account</a></li>
+        <li><a href="/" target="_blank">🌐 View Site</a></li>
+        <li>
+          <form method="POST" action="/admin/logout" style="margin-top:.3rem">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button class="btn btn-ghost btn-sm btn-block" type="submit" style="color:#EAD9CC;border-color:rgba(255,255,255,.3)">Log Out</button>
+          </form>
+        </li>
+      </ul>
+    </aside>
+    <main class="admin-main">
+      <% if (flash && flash.type) { %>
+        <div class="flash flash-<%= flash.type === 'success' ? 'success' : 'error' %>"><%= flash.message %></div>
+      <% } %>

@@ -1,0 +1,94 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="section section-blush" style="padding-bottom:2rem">
+  <div class="container section-head reveal in">
+    <span class="eyebrow">Let's bake</span>
+    <h1>Request an Order</h1>
+    <p>Tell us what you'd love and when you need it. This is a request, not a payment — we'll reach out to confirm details and pricing.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom:0">
+  <div class="container" style="max-width:1180px">
+    <div class="order-info reveal in">
+      <span><strong>Good to know before you order:</strong></span>
+      <span>🕐 We need at least <strong>48 hours</strong> notice (more for custom cakes).</span>
+      <span>🎂 An 8-inch cake serves ~10–12.</span>
+      <span>💬 Not sure? Just describe it and we'll help.</span>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:1.5rem">
+  <div class="container form-wrap">
+    <div class="form-card reveal in">
+      <% if (flash && flash.type === 'success') { %>
+        <div class="flash flash-success"><%= flash.message %></div>
+      <% } %>
+      <% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+        <div class="errors"><strong>Please check the following:</strong>
+          <ul><% errors.forEach(function(e){ %><li><%= e %></li><% }); %></ul>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/order" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field-row">
+          <div class="field">
+            <label>Your name <span class="req">*</span></label>
+            <input type="text" name="name" value="<%= values.name || '' %>" required />
+          </div>
+          <div class="field">
+            <label>Email <span class="req">*</span></label>
+            <input type="email" name="email" value="<%= values.email || '' %>" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Phone</label>
+            <input type="tel" name="phone" value="<%= values.phone || '' %>" />
+          </div>
+          <div class="field">
+            <label>Date needed</label>
+            <input type="date" name="needed_date" min="<%= new Date().toISOString().slice(0,10) %>" value="<%= values.needed_date || '' %>" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>What would you like?</label>
+            <% var pre = (typeof values.item !== 'undefined' && values.item) ? values.item : ''; %>
+            <input list="itemlist" name="item" value="<%= pre %>" placeholder="e.g. Vanilla Celebration Cake" />
+            <datalist id="itemlist">
+              <% items.forEach(function(i){ %><option value="<%= i.name %>"></option><% }); %>
+            </datalist>
+          </div>
+          <div class="field">
+            <label>Quantity / size</label>
+            <input type="text" name="quantity" value="<%= values.quantity || '' %>" placeholder="e.g. 1 dozen, 8-inch" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Details &amp; special requests</label>
+          <textarea name="details" placeholder="Flavors, dietary needs, decorations, occasion, pickup vs delivery…"><%= values.details || '' %></textarea>
+        </div>
+        <!-- honeypot -->
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" />
+        <button type="submit" class="btn btn-primary btn-block">Send My Request</button>
+      </form>
+    </div>
+
+    <aside>
+      <div class="aside-card reveal">
+        <h3>How it works</h3>
+        <ul>
+          <li><span class="ico">📝</span><span><strong>You request</strong> — fill out this form with what you'd like.</span></li>
+          <li><span class="ico">💬</span><span><strong>We confirm</strong> — we'll email you to finalize details, pricing &amp; pickup.</span></li>
+          <li><span class="ico">🧁</span><span><strong>We bake</strong> — fresh, made just for you, ready when you need it.</span></li>
+        </ul>
+        <p style="margin-top:1rem;color:var(--choc);font-size:.9rem">Need it soon? Please allow at least <strong>48 hours</strong> for most orders, and a bit more for large or custom cakes.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

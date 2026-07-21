@@ -1,0 +1,43 @@
+<%- include('layout-head') %>
+<h1>FAQs</h1>
+<p style="color:var(--muted)">Answer common questions up front — it saves you emails and builds trust. These show on the homepage.</p>
+
+<div class="panel">
+  <div class="panel-head"><h2>Add a question</h2></div>
+  <div class="panel-body">
+    <form method="POST" action="/admin/faqs/new">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="form-grid">
+        <div class="field full"><label>Question</label><input name="question" required /></div>
+        <div class="field full"><label>Answer</label><textarea name="answer" required></textarea></div>
+        <div class="field"><label>Sort order</label><input type="number" name="sort_order" value="0" /></div>
+        <div class="field"><label class="inline"><input type="checkbox" name="is_published" value="1" checked style="width:auto" /> Published</label></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Add FAQ</button>
+    </form>
+  </div>
+</div>
+
+<% if (items.length) { %>
+  <% items.forEach(function(f){ %>
+    <div class="panel"><div class="panel-body">
+      <form method="POST" action="/admin/faqs/<%= f.id %>/edit">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="form-grid">
+          <div class="field full"><label>Question</label><input name="question" value="<%= f.question %>" /></div>
+          <div class="field full"><label>Answer</label><textarea name="answer"><%= f.answer %></textarea></div>
+          <div class="field"><label>Sort</label><input type="number" name="sort_order" value="<%= f.sort_order %>" /></div>
+          <div class="field"><label class="inline"><input type="checkbox" name="is_published" value="1" <%= f.is_published?'checked':'' %> style="width:auto" /> Published</label></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="submit">Save</button>
+      </form>
+      <form method="POST" action="/admin/faqs/<%= f.id %>/delete" onsubmit="return confirm('Delete this FAQ?')" style="margin-top:.5rem">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+      </form>
+    </div></div>
+  <% }); %>
+<% } else { %>
+  <div class="panel"><div class="panel-body"><p style="color:var(--muted)">No FAQs yet.</p></div></div>
+<% } %>
+<%- include('layout-foot') %>

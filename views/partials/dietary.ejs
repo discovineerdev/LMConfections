@@ -1,0 +1,11 @@
+<%
+  // `dietary` is a comma list of codes: gf=Gluten-free, v=Vegan, nf=Nut-free, df=Dairy-free
+  var codes = (typeof dietary !== 'undefined' && dietary) ? String(dietary).split(',').map(function(x){return x.trim();}).filter(Boolean) : [];
+  var LABELS = { gf:'Gluten-free', v:'Vegan', nf:'Nut-free', df:'Dairy-free' };
+  var SHORT = { gf:'GF', v:'VG', nf:'NF', df:'DF' };
+%>
+<% if (codes.length) { %>
+  <span class="diet-tags">
+    <% codes.forEach(function(c){ if(LABELS[c]){ %><span class="diet-tag diet-<%= c %>" title="<%= LABELS[c] %>"><%= SHORT[c] %></span><% } }); %>
+  </span>
+<% } %>

@@ -1,0 +1,32 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="section section-blush" style="padding-bottom:2rem">
+  <div class="container section-head reveal in">
+    <span class="eyebrow">A feast for the eyes</span>
+    <h1>Gallery</h1>
+    <p>A little look at what comes out of our kitchen. Every piece is handmade and one of a kind.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="gallery-grid">
+      <% items.forEach(function(item){
+        var img = item.image ? (item.image.indexOf('/')===0 ? item.image : '/img/items/'+item.image+'.svg') : '/img/items/cake-vanilla.svg';
+      %>
+      <figure class="reveal">
+        <img src="<%= img %>" alt="<%= item.name %>" loading="lazy" />
+        <figcaption><%= item.name %></figcaption>
+      </figure>
+      <% }); %>
+    </div>
+
+    <div style="text-align:center;margin-top:3rem" class="reveal">
+      <p style="color:var(--muted)">Hungry yet?</p>
+      <a href="/order" class="btn btn-primary">Request an Order</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

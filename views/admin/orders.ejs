@@ -1,0 +1,48 @@
+<%- include('layout-head') %>
+<h1>Order Requests</h1>
+<p style="color:var(--muted)">Your order pipeline at a glance. Drag work left to right: New → In progress → Done.</p>
+
+<%
+  function replyHref(o){
+    var subj = encodeURIComponent('Your LM Confections order');
+    var body = encodeURIComponent(
+      'Hi ' + o.name + ',\n\nThank you for your request! Here\'s what we have:\n' +
+      (o.item ? ('• Item: ' + o.item + '\n') : '') +
+      (o.quantity ? ('• Quantity/size: ' + o.quantity + '\n') : '') +
+      (o.needed_date ? ('• Needed by: ' + o.needed_date + '\n') : '') +
+      (o.details ? ('• Notes: ' + o.details + '\n') : '') +
+      '\nWe\'d love to confirm the details and pricing. \n\nWarmly,\n' + (business.name)
+    );
+    return 'mailto:' + o.email + '?subject=' + subj + '&body=' + body;
+  }
+%>
+
+<div class="pipeline">
+  <% [['new','New','badge-new'],['seen','In progress','badge-seen'],['done','Done','badge-done']].forEach(function(col){
+       var key=col[0], label=col[1], badge=col[2], list=pipeline[key]; %>
+    <div class="pipe-col">
+      <div class="pipe-head"><span class="badge <%= badge %>"><%= label %></span> <span class="pipe-count"><%= list.length %></span></div>
+      <% if (!list.length) { %><p class="pipe-empty">Nothing here.</p><% } %>
+      <% list.forEach(function(o){ %>
+        <div class="pipe-card">
+          <div class="pipe-card-top">
+            <strong><%= o.name %></strong>
+            <span style="color:var(--muted);font-size:.78rem"><%= o.needed_date || '' %></span>
+          </div>
+          <div style="font-size:.88rem;color:var(--muted)"><%= o.item || 'Custom request' %><% if (o.quantity) { %> · <%= o.quantity %><% } %></div>
+          <% if (o.details) { %><div class="pipe-notes"><%= o.details %></div><% } %>
+          <div style="font-size:.78rem;color:var(--muted);margin-top:.4rem"><a href="mailto:<%= o.email %>"><%= o.email %></a><% if (o.phone) { %> · <%= o.phone %><% } %></div>
+          <div class="pipe-actions">
+            <a href="<%= replyHref(o) %>" class="btn btn-primary btn-sm">Reply</a>
+            <a href="/admin/orders/<%= o.id %>/ticket" target="_blank" class="btn btn-ghost btn-sm">Print</a>
+            <% if (key !== 'seen') { %><form method="POST" action="/admin/orders/<%= o.id %>/status"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="status" value="seen"><button class="btn btn-ghost btn-sm">→ In progress</button></form><% } %>
+            <% if (key !== 'done') { %><form method="POST" action="/admin/orders/<%= o.id %>/status"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="status" value="done"><button class="btn btn-ghost btn-sm">→ Done</button></form><% } %>
+            <% if (key !== 'new') { %><form method="POST" action="/admin/orders/<%= o.id %>/status"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="status" value="new"><button class="btn btn-ghost btn-sm">↩ New</button></form><% } %>
+            <form method="POST" action="/admin/orders/<%= o.id %>/delete" onsubmit="return confirm('Delete this request?')"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-danger btn-sm">Delete</button></form>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  <% }); %>
+</div>
+<%- include('layout-foot') %>

@@ -1,0 +1,23 @@
+<%
+  var imgSrc = item.image
+    ? (item.image.indexOf('/') === 0 ? item.image : '/img/items/' + item.image + '.svg')
+    : '/img/items/cake-vanilla.svg';
+%>
+<article class="card reveal">
+  <div class="card-img">
+    <% if (item.sold_out) { %><span class="tag tag-out">Sold out</span><% } else if (item.is_special) { %>
+      <span class="tag"><%= item.special_label || 'Special' %></span>
+    <% } %>
+    <img src="<%= imgSrc %>" alt="<%= item.name %>" loading="lazy" />
+  </div>
+  <div class="card-body">
+    <% if (item.category_name) { %><span class="card-cat"><%= item.category_name %></span><% } %>
+    <h3><%= item.name %></h3>
+    <%- include('dietary', { dietary: item.dietary }) %>
+    <p class="card-desc"><%= item.description %></p>
+    <div class="card-foot">
+      <% if (item.price) { %><span class="price"><%= item.price %></span><% } else { %><span></span><% } %>
+      <% if (item.sold_out) { %><span class="btn btn-ghost btn-sm" style="opacity:.5;pointer-events:none">Sold out</span><% } else { %><a href="/order?item=<%= encodeURIComponent(item.name) %>" class="btn btn-ghost btn-sm">Request</a><% } %>
+    </div>
+  </div>
+</article>

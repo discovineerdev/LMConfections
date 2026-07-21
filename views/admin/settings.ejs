@@ -1,0 +1,51 @@
+<%- include('layout-head') %>
+<h1>Site Settings</h1>
+<p style="color:var(--muted)">These power your site's contact info, footer, social links, and SEO (how Google &amp; social media show your bakery).</p>
+
+<form method="POST" action="/admin/settings">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="panel">
+    <div class="panel-head"><h2>Business</h2></div>
+    <div class="panel-body">
+      <div class="form-grid">
+        <div class="field"><label>Business name</label><input name="business_name" value="<%= settings.business_name %>" /></div>
+        <div class="field"><label>Tagline</label><input name="tagline" value="<%= settings.tagline %>" /></div>
+        <div class="field"><label>Public email</label><input name="email" value="<%= settings.email %>" /></div>
+        <div class="field"><label>Phone</label><input name="phone" value="<%= settings.phone %>" /></div>
+        <div class="field full"><label>Hours / availability</label><input name="hours" value="<%= settings.hours %>" /></div>
+        <div class="field"><label>Price range</label><input name="price_range" value="<%= settings.price_range %>" placeholder="$$" /></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Address</h2></div>
+    <div class="panel-body">
+      <p class="help" style="margin-top:0">Leave blank if you don't have a public storefront. Filling this in helps you show up in local Google searches.</p>
+      <div class="form-grid">
+        <div class="field full"><label>Street</label><input name="street" value="<%= settings.street %>" /></div>
+        <div class="field"><label>City</label><input name="city" value="<%= settings.city %>" /></div>
+        <div class="field"><label>State / region</label><input name="region" value="<%= settings.region %>" /></div>
+        <div class="field"><label>Postal code</label><input name="postal_code" value="<%= settings.postal_code %>" /></div>
+        <div class="field"><label>Country code</label><input name="country" value="<%= settings.country %>" placeholder="US" /></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Social &amp; SEO</h2></div>
+    <div class="panel-body">
+      <div class="form-grid">
+        <div class="field"><label>Instagram URL</label><input name="instagram_url" value="<%= settings.instagram_url %>" placeholder="https://instagram.com/yourhandle" /></div>
+        <div class="field"><label>Instagram handle</label><input name="instagram_handle" value="<%= settings.instagram_handle %>" placeholder="lmconfections" /></div>
+        <div class="field"><label>Facebook URL</label><input name="facebook_url" value="<%= settings.facebook_url %>" /></div>
+        <div class="field"><label>Google Business URL</label><input name="google_business_url" value="<%= settings.google_business_url %>" /></div>
+        <div class="field full"><label>Website URL (for SEO links)</label><input name="site_url" value="<%= settings.site_url %>" /></div>
+        <div class="field full"><label>Search description (meta)</label><textarea name="meta_description"><%= settings.meta_description %></textarea><div class="help">~150–160 characters. This is the blurb Google shows under your site name.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Save Settings</button>
+</form>
+<%- include('layout-foot') %>

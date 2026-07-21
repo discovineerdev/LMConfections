@@ -1,0 +1,11 @@
+<% if (rows && rows.length) { var mx = Math.max.apply(null, rows.map(function(r){return r[value]})); %>
+  <div class="barlist">
+    <% rows.forEach(function(r){ %>
+      <div class="barlist-row">
+        <span class="barlist-label" title="<%= r[label] || 'Unknown' %>"><%= r[label] || 'Unknown' %></span>
+        <span class="barlist-track"><span class="barlist-fill" style="width:<%= mx ? Math.round(r[value]/mx*100) : 0 %>%"></span></span>
+        <span class="barlist-val"><%= r[value] %></span>
+      </div>
+    <% }); %>
+  </div>
+<% } else { %><p style="color:var(--muted)">No data yet.</p><% } %>

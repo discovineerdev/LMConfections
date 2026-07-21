@@ -1,0 +1,32 @@
+<%- include('layout-head') %>
+
+<h1>Contact Messages</h1>
+<p style="color:var(--muted)">General inquiries from the contact form.</p>
+
+<% if (!contacts.length) { %>
+  <div class="panel"><div class="panel-body"><p style="color:var(--muted)">No messages yet.</p></div></div>
+<% } else { %>
+  <% contacts.forEach(function(c){ %>
+    <div class="panel">
+      <div class="panel-head">
+        <h2 style="font-size:1.15rem"><%= c.name %> <span class="badge badge-<%= c.status %>"><%= c.status %></span></h2>
+        <span style="color:var(--muted);font-size:.82rem"><%= c.created_at %></span>
+      </div>
+      <div class="panel-body">
+        <p style="margin:0 0 .5rem"><a href="mailto:<%= c.email %>"><%= c.email %></a></p>
+        <p style="margin:0;background:var(--cream);padding:.8rem 1rem;border-radius:10px"><%= c.message %></p>
+        <div class="row-actions" style="margin-top:1rem">
+          <form method="POST" action="/admin/contacts/<%= c.id %>/status">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="status" value="seen" /><button class="btn btn-ghost btn-sm">Mark seen</button></form>
+          <form method="POST" action="/admin/contacts/<%= c.id %>/status">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="status" value="done" /><button class="btn btn-ghost btn-sm">Mark done</button></form>
+          <a href="mailto:<%= c.email %>" class="btn btn-primary btn-sm">Reply</a>
+          <form method="POST" action="/admin/contacts/<%= c.id %>/delete" onsubmit="return confirm('Delete this message?')">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-danger btn-sm">Delete</button></form>
+        </div>
+      </div>
+    </div>
+  <% }); %>
+<% } %>
+
+<%- include('layout-foot') %>

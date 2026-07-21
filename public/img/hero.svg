@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Bakery scene">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF4EE"/>
+      <stop offset="1" stop-color="#EBD7CB"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="55%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="hsoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#7B5444" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="700" fill="url(#sky)"/>
+  <rect width="1200" height="700" fill="url(#glow)"/>
+
+  <!-- floating sprinkles / dots -->
+  <g fill="#D98C8C" opacity="0.35">
+    <circle cx="120" cy="90" r="5"/><circle cx="1050" cy="120" r="6"/><circle cx="980" cy="60" r="4"/>
+    <circle cx="220" cy="180" r="4"/><circle cx="1120" cy="240" r="5"/>
+  </g>
+  <g fill="#C9A793" opacity="0.3">
+    <circle cx="80" cy="260" r="5"/><circle cx="1140" cy="400" r="4"/><circle cx="60" cy="420" r="4"/>
+  </g>
+
+  <!-- table -->
+  <rect x="0" y="560" width="1200" height="140" fill="#E0C4B5"/>
+  <rect x="0" y="560" width="1200" height="10" fill="#C9A793" opacity="0.5"/>
+
+  <!-- cake stand center -->
+  <g filter="url(#hsoft)">
+    <ellipse cx="600" cy="560" rx="180" ry="30" fill="#F6E9E0"/>
+    <rect x="592" y="500" width="16" height="60" fill="#E8D5C9"/>
+    <ellipse cx="600" cy="500" rx="150" ry="26" fill="#FFFFFF"/>
+    <!-- tiered cake -->
+    <rect x="480" y="440" width="240" height="60" rx="10" fill="#FBF4EE"/>
+    <rect x="510" y="392" width="180" height="52" rx="10" fill="#FFFFFF"/>
+    <rect x="540" y="350" width="120" height="46" rx="10" fill="#FBF4EE"/>
+    <path d="M480 440 q120 26 240 0" fill="none" stroke="#E0C4B5" stroke-width="4" opacity="0.6"/>
+    <path d="M510 392 q90 22 180 0" fill="none" stroke="#E0C4B5" stroke-width="4" opacity="0.6"/>
+    <!-- berries on top -->
+    <circle cx="575" cy="346" r="9" fill="#B05A6E"/>
+    <circle cx="600" cy="340" r="9" fill="#D98198"/>
+    <circle cx="625" cy="346" r="9" fill="#B05A6E"/>
+    <path d="M540 350 q60 -18 120 0" fill="none" stroke="#F0C6C0" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- macarons left -->
+  <g filter="url(#hsoft)" transform="translate(250,520)">
+    <ellipse cx="0" cy="34" rx="70" ry="14" fill="#F6E9E0"/>
+    <g transform="translate(-40,0)"><path d="M-28 0 q0 -20 28 -20 q28 0 28 20Z" fill="#F0C6C0"/><rect x="-28" y="0" width="56" height="11" rx="3" fill="#fff"/><path d="M-28 11 q0 20 28 20 q28 0 28 -20Z" fill="#D98C8C"/></g>
+    <g transform="translate(34,6)"><path d="M-26 0 q0 -18 26 -18 q26 0 26 18Z" fill="#F0DC9A"/><rect x="-26" y="0" width="52" height="10" rx="3" fill="#fff"/><path d="M-26 10 q0 18 26 18 q26 0 26 -18Z" fill="#C9905E"/></g>
+  </g>
+
+  <!-- bread right -->
+  <g filter="url(#hsoft)" transform="translate(920,510)">
+    <ellipse cx="0" cy="46" rx="96" ry="18" fill="#F6E9E0"/>
+    <path d="M-86 30 q-6 -60 86 -60 q92 0 86 60 q-86 26 -172 0Z" fill="#C9905E"/>
+    <path d="M-86 30 q-6 -54 86 -54 q92 0 86 54" fill="#F2D9A6" opacity="0.45"/>
+    <path d="M-30 -18 q30 -12 60 0" stroke="#5C3D31" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.55"/>
+  </g>
+
+  <!-- cupcake far left small -->
+  <g filter="url(#hsoft)" transform="translate(120,540)">
+    <path d="M-30 6 l6 34 h48 l6 -34Z" fill="#E0C4B5"/>
+    <path d="M-32 6 q3 -28 32 -28 q29 0 32 28 q-32 12 -64 0Z" fill="#F0C6C0"/>
+    <circle cx="0" cy="-28" r="5" fill="#B05A6E"/>
+  </g>
+</svg>

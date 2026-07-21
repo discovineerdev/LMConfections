@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="LM Confections logo">
+  <defs>
+    <radialGradient id="lmbg" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#EBD9CD"/>
+      <stop offset="1" stop-color="#DCC4B6"/>
+    </radialGradient>
+  </defs>
+  <circle cx="250" cy="250" r="240" fill="none" stroke="#C9BDB4" stroke-width="3"/>
+  <circle cx="250" cy="250" r="228" fill="none" stroke="#D8CEC6" stroke-width="2"/>
+  <circle cx="250" cy="250" r="210" fill="url(#lmbg)"/>
+  <!-- script "lm" -->
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 120 C140 200 138 300 150 350 C158 384 196 372 200 330"
+          stroke-width="26"/>
+    <path d="M196 230 C210 250 214 300 210 345 C208 360 220 362 226 346
+             C236 312 246 268 262 252 C272 244 280 252 280 280
+             C280 312 276 336 284 348 C292 358 308 350 326 318
+             C344 286 360 262 380 256 C394 252 398 268 392 300"
+          stroke-width="22"/>
+  </g>
+  <text x="262" y="346" font-family="Georgia, 'Times New Roman', serif" font-size="46"
+        letter-spacing="3" fill="#6E5648">Confections</text>
+  <!-- whisk flourish -->
+  <g stroke="#8A7263" stroke-width="2.4" fill="none" stroke-linecap="round">
+    <path d="M196 408 C250 392 320 392 350 410 C372 424 352 446 326 436 C300 426 300 400 330 396"/>
+    <path d="M214 414 C214 432 206 444 192 448"/>
+    <circle cx="188" cy="452" r="4" fill="#8A7263" stroke="none"/>
+  </g>
+</svg>

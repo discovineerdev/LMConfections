@@ -1,0 +1,90 @@
+<%- include('layout-head') %>
+
+<h1>Dashboard</h1>
+<p style="color:var(--muted);margin-top:-.5rem">Welcome back. Here's what's happening at the bakery.</p>
+
+<div class="stats">
+  <div class="stat"><div class="n"><%= counts.items %></div><div class="l">Menu items</div></div>
+  <div class="stat"><div class="n"><%= counts.specials %></div><div class="l">Specials</div></div>
+  <div class="stat <%= counts.newOrders ? 'alert' : '' %>"><div class="n"><%= counts.newOrders %></div><div class="l">New orders</div></div>
+  <div class="stat <%= counts.newContacts ? 'alert' : '' %>"><div class="n"><%= counts.newContacts %></div><div class="l">New messages</div></div>
+</div>
+
+<% var att = needsAttention; var hasAtt = att.newOrders || att.newContacts || att.soldOut || (att.upcoming && att.upcoming.length); %>
+<div class="panel" style="border-left:4px solid var(--rose)">
+  <div class="panel-head"><h2>Needs your attention</h2></div>
+  <div class="panel-body">
+    <% if (!hasAtt) { %>
+      <p style="color:var(--muted);margin:0">All caught up — nothing needs you right now. 🎉</p>
+    <% } else { %>
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem">
+        <% if (att.newOrders) { %><li>📥 <strong><%= att.newOrders %></strong> new order request<%= att.newOrders>1?'s':'' %> to review — <a href="/admin/orders">open</a></li><% } %>
+        <% if (att.newContacts) { %><li>✉️ <strong><%= att.newContacts %></strong> new message<%= att.newContacts>1?'s':'' %> — <a href="/admin/contacts">open</a></li><% } %>
+        <% if (att.upcoming && att.upcoming.length) { %>
+          <li>📅 Upcoming pickups:
+            <% att.upcoming.forEach(function(o){ %><br><span style="color:var(--muted)">&nbsp;&nbsp;<%= o.needed_date %> — <%= o.name %> (<%= o.item || 'custom' %>)</span><% }); %>
+          </li>
+        <% } %>
+        <% if (att.soldOut) { %><li>🔴 <strong><%= att.soldOut %></strong> item<%= att.soldOut>1?'s':'' %> marked sold out — <a href="/admin/menu">manage</a></li><% } %>
+      </ul>
+    <% } %>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <h2>Quick actions</h2>
+  </div>
+  <div class="panel-body" style="display:flex;flex-wrap:wrap;gap:.7rem">
+    <a href="/admin/menu/new" class="btn btn-primary btn-sm">+ Add menu item</a>
+    <a href="/admin/menu" class="btn btn-ghost btn-sm">Manage menu &amp; specials</a>
+    <a href="/admin/analytics" class="btn btn-ghost btn-sm">View analytics</a>
+    <a href="/admin/orders" class="btn btn-ghost btn-sm">View order requests</a>
+    <a href="/admin/contacts" class="btn btn-ghost btn-sm">View messages</a>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Recent order requests</h2><a href="/admin/orders" class="btn btn-ghost btn-sm">See all</a></div>
+  <div class="panel-body">
+    <% if (!recentOrders.length) { %>
+      <p style="color:var(--muted)">No order requests yet.</p>
+    <% } else { %>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>Name</th><th>Item</th><th>Needed</th><th>Status</th><th>When</th></tr></thead>
+          <tbody>
+            <% recentOrders.forEach(function(o){ %>
+              <tr>
+                <td><strong><%= o.name %></strong><br /><span style="color:var(--muted);font-size:.82rem"><%= o.email %></span></td>
+                <td><%= o.item || '—' %><% if (o.quantity) { %> <span style="color:var(--muted)">(<%= o.quantity %>)</span><% } %></td>
+                <td><%= o.needed_date || '—' %></td>
+                <td><span class="badge badge-<%= o.status %>"><%= o.status %></span></td>
+                <td style="color:var(--muted);font-size:.82rem"><%= o.created_at %></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Recent messages</h2><a href="/admin/contacts" class="btn btn-ghost btn-sm">See all</a></div>
+  <div class="panel-body">
+    <% if (!recentContacts.length) { %>
+      <p style="color:var(--muted)">No messages yet.</p>
+    <% } else { %>
+      <% recentContacts.forEach(function(c){ %>
+        <div class="submission">
+          <div class="m-top"><strong><%= c.name %></strong> <span class="badge badge-<%= c.status %>"><%= c.status %></span></div>
+          <div class="meta"><%= c.email %> · <%= c.created_at %></div>
+          <p style="margin:.4rem 0 0"><%= c.message %></p>
+        </div>
+      <% }); %>
+    <% } %>
+  </div>
+</div>
+
+<%- include('layout-foot') %>

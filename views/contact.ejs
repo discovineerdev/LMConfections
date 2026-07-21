@@ -1,0 +1,59 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="section section-blush" style="padding-bottom:2rem">
+  <div class="container section-head reveal in">
+    <span class="eyebrow">We'd love to hear from you</span>
+    <h1>Get in Touch</h1>
+    <p>Questions, custom ideas, or just want to say hi? Drop us a note and we'll get back to you soon.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container form-wrap">
+    <div class="form-card reveal in">
+      <% if (flash && flash.type === 'success') { %>
+        <div class="flash flash-success"><%= flash.message %></div>
+      <% } %>
+      <% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+        <div class="errors"><strong>Please check the following:</strong>
+          <ul><% errors.forEach(function(e){ %><li><%= e %></li><% }); %></ul>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/contact" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field-row">
+          <div class="field">
+            <label>Your name <span class="req">*</span></label>
+            <input type="text" name="name" value="<%= values.name || '' %>" required />
+          </div>
+          <div class="field">
+            <label>Email <span class="req">*</span></label>
+            <input type="email" name="email" value="<%= values.email || '' %>" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Message <span class="req">*</span></label>
+          <textarea name="message" placeholder="How can we help?"><%= values.message || '' %></textarea>
+        </div>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" />
+        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+      </form>
+    </div>
+
+    <aside>
+      <div class="aside-card reveal">
+        <h3>Reach us directly</h3>
+        <ul>
+          <li><span class="ico">✉️</span><a href="mailto:<%= business.email %>"><%= business.email %></a></li>
+          <% if (business.phone) { %><li><span class="ico">📞</span><%= business.phone %></li><% } %>
+          <% if (business.location) { %><li><span class="ico">📍</span><%= business.location %></li><% } %>
+          <li><span class="ico">🧁</span>Ready to order? <a href="/order">Request an order →</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

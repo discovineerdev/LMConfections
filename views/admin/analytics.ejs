@@ -1,0 +1,102 @@
+<%- include('layout-head') %>
+<div class="panel-head" style="border:0;padding-left:0;padding-right:0">
+  <h1 style="margin:0">Analytics</h1>
+  <form method="GET" action="/admin/analytics">
+    <select name="days" onchange="this.form.submit()">
+      <% [7,30,90,365].forEach(function(d){ %><option value="<%= d %>" <%= days===d?'selected':'' %>>Last <%= d %> days</option><% }); %>
+    </select>
+  </form>
+</div>
+<p style="color:var(--muted)">Visitor activity for the selected period. Visits are anonymous until someone submits a form, then they're linked to that email.</p>
+
+<div class="stats">
+  <div class="stat"><div class="n"><%= totals.views.toLocaleString() %></div><div class="l">Page views</div></div>
+  <div class="stat"><div class="n"><%= totals.visitors.toLocaleString() %></div><div class="l">Unique visitors</div></div>
+  <div class="stat"><div class="n"><%= totals.identified.toLocaleString() %></div><div class="l">Identified customers</div></div>
+  <div class="stat"><div class="n"><%= totals.visitors ? (totals.views/totals.visitors).toFixed(1) : '0' %></div><div class="l">Pages / visitor</div></div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Views over time</h2></div>
+  <div class="panel-body">
+    <% if (daily.length) { var max = Math.max.apply(null, daily.map(function(d){return d.views})); %>
+      <div class="bars">
+        <% daily.forEach(function(d){ %>
+          <div class="bar" title="<%= d.day %>: <%= d.views %> views, <%= d.visitors %> visitors">
+            <span style="height:<%= max ? Math.round(d.views/max*100) : 0 %>%"></span>
+          </div>
+        <% }); %>
+      </div>
+      <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:.4rem">
+        <span><%= daily[0].day %></span><span><%= daily[daily.length-1].day %></span>
+      </div>
+    <% } else { %><p style="color:var(--muted)">No visits yet in this period.</p><% } %>
+  </div>
+</div>
+
+<div class="analytics-cols">
+  <div class="panel">
+    <div class="panel-head"><h2>Top pages</h2></div>
+    <div class="panel-body"><%- include('partials-bars', { rows: topPages, label: 'path', value: 'views' }) %></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Traffic sources</h2></div>
+    <div class="panel-body"><%- include('partials-bars', { rows: sources, label: 'source', value: 'views' }) %></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Devices</h2></div>
+    <div class="panel-body"><%- include('partials-bars', { rows: devices, label: 'device', value: 'views' }) %></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Browsers</h2></div>
+    <div class="panel-body"><%- include('partials-bars', { rows: browsers, label: 'browser', value: 'views' }) %></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Top locations</h2></div>
+  <div class="panel-body">
+    <% if (locations.length) { %>
+      <table class="data"><thead><tr><th>Location</th><th>Views</th></tr></thead><tbody>
+      <% locations.forEach(function(l){ %>
+        <tr><td><%= [l.city, l.region, l.country].filter(Boolean).join(', ') || 'Unknown' %></td><td><%= l.views %></td></tr>
+      <% }); %></tbody></table>
+    <% } else { %><p style="color:var(--muted)">No location data yet. (Local/private network visits don't have a public location.)</p><% } %>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Identified customers</h2></div>
+  <div class="panel-body">
+    <% if (identifiedVisitors.length) { %>
+      <div class="table-scroll"><table class="data">
+        <thead><tr><th>Email</th><th>Total views</th><th>Last seen</th></tr></thead><tbody>
+        <% identifiedVisitors.forEach(function(v){ %>
+          <tr><td><%= v.email %></td><td><%= v.views %></td><td style="color:var(--muted)"><%= v.last_seen %></td></tr>
+        <% }); %></tbody></table></div>
+    <% } else { %><p style="color:var(--muted)">No customers identified yet. They appear here after submitting an order, contact, or newsletter form.</p><% } %>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Recent activity</h2></div>
+  <div class="panel-body table-scroll">
+    <table class="data">
+      <thead><tr><th>When</th><th>Page</th><th>Source</th><th>Device</th><th>Location</th><th>Customer</th></tr></thead>
+      <tbody>
+        <% if (!recent.length) { %><tr><td colspan="6" style="color:var(--muted)">No activity yet.</td></tr><% } %>
+        <% recent.forEach(function(r){ %>
+          <tr>
+            <td style="color:var(--muted);white-space:nowrap"><%= r.created_at %></td>
+            <td><%= r.path %></td>
+            <td><%= r.source %></td>
+            <td><%= r.device %><% if (r.browser) { %> · <%= r.browser %><% } %></td>
+            <td><%= [r.city, r.country].filter(Boolean).join(', ') || '—' %></td>
+            <td><%= r.email || '—' %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('layout-foot') %>

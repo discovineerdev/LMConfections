@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────────────────────────
+# LM Confections — docker-compose (with Cloudflare Tunnel)
+#
+#   Site URL:  https://lmconfections.discovineer.com
+#
+# Run:   docker compose up -d --build
+# Seed:  docker compose exec web npm run seed   (first time only)
+# Stop:  docker compose down
+# Logs:  docker compose logs -f
+# ─────────────────────────────────────────────────────────────
+services:
+  web:
+    build: .
+    container_name: lm-confections
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+    # Bound to localhost ONLY. The site is not reachable from your
+    # network directly — the only way in is through the Cloudflare
+    # Tunnel below, which is exactly what keeps self-hosting safe.
+    # (To test locally without the tunnel, browse to http://localhost:3000)
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      # Persist the SQLite database and uploaded images across restarts
+      - ./data:/app/data
+      - ./public/uploads:/app/public/uploads
+
+  # ── Cloudflare Tunnel ────────────────────────────────────────
+  # Exposes the site on lmconfections.discovineer.com WITHOUT
+  # opening any router ports or revealing your home IP address.
+  # Set CLOUDFLARE_TUNNEL_TOKEN in .env (see CLOUDFLARE-SETUP.md).
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: lm-cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - web

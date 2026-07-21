@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="cake-vanilla">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF4EE"/>
+      <stop offset="1" stop-color="#EBD7CB"/>
+    </linearGradient>
+    <radialGradient id="plate" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F6E9E0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#7B5444" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <ellipse cx="200" cy="158" rx="150" ry="110" fill="url(#plate)" filter="url(#soft)"/>
+  <ellipse cx="200" cy="158" rx="150" ry="110" fill="none" stroke="#B9A395" stroke-opacity="0.35" stroke-width="2"/>
+  
+    <g transform="translate(200,170)">
+      <ellipse cx="0" cy="42" rx="92" ry="20" fill="#E0C4B5" opacity="0.5"/>
+      <rect x="-86" y="-6" width="172" height="48" rx="8" fill="#FBF4EE"/>
+      <rect x="-86" y="-44" width="172" height="42" rx="8" fill="#FFFFFF"/>
+      <rect x="-86" y="-78" width="172" height="38" rx="8" fill="#FBF4EE"/>
+      <path d="M-86 -6 q86 22 172 0" fill="none" stroke="#E0C4B5" stroke-width="3" opacity="0.6"/>
+      <path d="M-86 -44 q86 20 172 0" fill="none" stroke="#E0C4B5" stroke-width="3" opacity="0.6"/>
+      <circle cx="-72" cy="-78" r="7" fill="#F0C6C0"/><circle cx="-48" cy="-78" r="7" fill="#F0C6C0"/><circle cx="-24" cy="-78" r="7" fill="#F0C6C0"/><circle cx="0" cy="-78" r="7" fill="#F0C6C0"/><circle cx="24" cy="-78" r="7" fill="#F0C6C0"/><circle cx="48" cy="-78" r="7" fill="#F0C6C0"/><circle cx="72" cy="-78" r="7" fill="#F0C6C0"/>
+      <circle cx="0" cy="-104" r="10" fill="#D98C8C"/>
+    </g>
+</svg>

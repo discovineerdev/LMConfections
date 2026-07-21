@@ -1,0 +1,26 @@
+<%- include('layout-head') %>
+
+<h1>Account</h1>
+<p style="color:var(--muted)">Change your login password. Use something long and unique.</p>
+
+<div class="panel" style="max-width:520px">
+  <div class="panel-body">
+    <% if (error) { %><div class="flash flash-error"><%= error %></div><% } %>
+    <% if (success) { %><div class="flash flash-success"><%= success %></div><% } %>
+    <form method="POST" action="/admin/account">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="field">
+        <label>Current password</label>
+        <input type="password" name="current" autocomplete="current-password" required />
+      </div>
+      <div class="field">
+        <label>New password</label>
+        <input type="password" name="next" autocomplete="new-password" required minlength="8" />
+        <div class="help">At least 8 characters.</div>
+      </div>
+      <button type="submit" class="btn btn-primary">Update Password</button>
+    </form>
+  </div>
+</div>
+
+<%- include('layout-foot') %>

@@ -1,0 +1,51 @@
+<%- include('layout-head') %>
+<h1>Reviews</h1>
+<p style="color:var(--muted)">Customer testimonials shown on your homepage. Add the best things people say about your baking.</p>
+
+<div class="panel">
+  <div class="panel-head"><h2>Add a review</h2></div>
+  <div class="panel-body">
+    <form method="POST" action="/admin/testimonials/new">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="form-grid">
+        <div class="field"><label>Customer name</label><input name="name" required /></div>
+        <div class="field"><label>Location (optional)</label><input name="location" placeholder="Springfield, IL" /></div>
+        <div class="field"><label>Rating</label><select name="rating"><% for(var r=5;r>=1;r--){ %><option value="<%= r %>"><%= r %> star<%= r>1?'s':'' %></option><% } %></select></div>
+        <div class="field"><label>Sort order</label><input type="number" name="sort_order" value="0" /></div>
+        <div class="field full"><label>Quote</label><textarea name="quote" required></textarea></div>
+        <div class="field"><label class="inline"><input type="checkbox" name="is_published" value="1" checked style="width:auto" /> Published</label></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Add Review</button>
+    </form>
+  </div>
+</div>
+
+<% if (items.length) { %>
+  <% items.forEach(function(t){ %>
+    <div class="panel">
+      <div class="panel-body">
+        <form method="POST" action="/admin/testimonials/<%= t.id %>/edit">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div class="form-grid">
+            <div class="field"><label>Name</label><input name="name" value="<%= t.name %>" /></div>
+            <div class="field"><label>Location</label><input name="location" value="<%= t.location %>" /></div>
+            <div class="field"><label>Rating</label><select name="rating"><% for(var r=5;r>=1;r--){ %><option value="<%= r %>" <%= t.rating===r?'selected':'' %>><%= r %></option><% } %></select></div>
+            <div class="field"><label>Sort</label><input type="number" name="sort_order" value="<%= t.sort_order %>" /></div>
+            <div class="field full"><label>Quote</label><textarea name="quote"><%= t.quote %></textarea></div>
+            <div class="field"><label class="inline"><input type="checkbox" name="is_published" value="1" <%= t.is_published?'checked':'' %> style="width:auto" /> Published</label></div>
+          </div>
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" type="submit">Save</button>
+          </div>
+        </form>
+        <form method="POST" action="/admin/testimonials/<%= t.id %>/delete" onsubmit="return confirm('Delete this review?')" style="margin-top:.5rem">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+        </form>
+      </div>
+    </div>
+  <% }); %>
+<% } else { %>
+  <div class="panel"><div class="panel-body"><p style="color:var(--muted)">No reviews yet.</p></div></div>
+<% } %>
+<%- include('layout-foot') %>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="treat-tart">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF4EE"/>
+      <stop offset="1" stop-color="#EBD7CB"/>
+    </linearGradient>
+    <radialGradient id="plate" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F6E9E0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#7B5444" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <ellipse cx="200" cy="158" rx="150" ry="110" fill="url(#plate)" filter="url(#soft)"/>
+  <ellipse cx="200" cy="158" rx="150" ry="110" fill="none" stroke="#B9A395" stroke-opacity="0.35" stroke-width="2"/>
+  
+    <g transform="translate(200,172)">
+      <ellipse cx="0" cy="30" rx="84" ry="18" fill="#C9A793" opacity="0.3"/>
+      <path d="M-78 -6 a78 24 0 0 0 156 0 v8 a78 26 0 0 1 -156 0Z" fill="#C9905E"/>
+      <ellipse cx="0" cy="-6" rx="78" ry="24" fill="#F2D9A6"/>
+      <ellipse cx="0" cy="-8" rx="68" ry="19" fill="#FBF4EE"/>
+      <circle cx="-40" cy="-8" r="9" fill="#B05A6E"/><circle cx="-14" cy="-14" r="9" fill="#D98198"/><circle cx="14" cy="-8" r="9" fill="#D98C8C"/><circle cx="40" cy="-14" r="9" fill="#B05A6E"/><circle cx="-26" cy="-8" r="9" fill="#D98198"/><circle cx="26" cy="-14" r="9" fill="#B05A6E"/><circle cx="0" cy="-8" r="9" fill="#D98198"/>
+    </g>
+</svg>

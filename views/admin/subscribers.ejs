@@ -1,0 +1,26 @@
+<%- include('layout-head') %>
+<div class="panel-head" style="border:0;padding-left:0;padding-right:0">
+  <h1 style="margin:0">Newsletter</h1>
+  <% if (subs.length) { %><a href="/admin/subscribers/export.csv" class="btn btn-primary btn-sm">Export CSV</a><% } %>
+</div>
+<p style="color:var(--muted)"><%= subs.length %> subscriber<%= subs.length===1?'':'s' %>. Export the list to import into Mailchimp or any email tool.</p>
+
+<div class="panel">
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>Email</th><th>Subscribed</th><th></th></tr></thead>
+      <tbody>
+        <% if (!subs.length) { %><tr><td colspan="3" style="color:var(--muted)">No subscribers yet.</td></tr><% } %>
+        <% subs.forEach(function(s){ %>
+          <tr>
+            <td><%= s.email %></td>
+            <td style="color:var(--muted)"><%= s.created_at %></td>
+            <td><form method="POST" action="/admin/subscribers/<%= s.id %>/delete" onsubmit="return confirm('Remove this subscriber?')">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-danger btn-sm" type="submit">Remove</button></form></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('layout-foot') %>

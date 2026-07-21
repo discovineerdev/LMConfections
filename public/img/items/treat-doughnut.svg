@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="treat-doughnut">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF4EE"/>
+      <stop offset="1" stop-color="#EBD7CB"/>
+    </linearGradient>
+    <radialGradient id="plate" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F6E9E0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#7B5444" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <ellipse cx="200" cy="158" rx="150" ry="110" fill="url(#plate)" filter="url(#soft)"/>
+  <ellipse cx="200" cy="158" rx="150" ry="110" fill="none" stroke="#B9A395" stroke-opacity="0.35" stroke-width="2"/>
+  
+    <g transform="translate(200,166)">
+      <ellipse cx="0" cy="40" rx="78" ry="18" fill="#C9A793" opacity="0.3"/>
+      <circle r="66" fill="#C9905E"/>
+      <path d="M0 -66 a66 66 0 0 1 0 132 a66 66 0 0 1 0 -132Z" fill="#F0C6C0" transform="scale(0.98)"/>
+      <circle r="66" fill="#F0C6C0"/>
+      <circle r="62" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="2 10" opacity="0.6"/>
+      <circle r="24" fill="#F6E9E0"/>
+      <circle r="24" fill="none" stroke="#C9905E" stroke-width="3" opacity="0.5"/>
+      <rect x="16.55907192420957" y="-25.605202451292616" width="9" height="3.5" rx="1.5" transform="rotate(100.8722239817472 16.55907192420957 -25.605202451292616)" fill="#F0DC9A"/><rect x="33.99247629671607" y="-29.197647743542962" width="9" height="3.5" rx="1.5" transform="rotate(57.296988650928704 33.99247629671607 -29.197647743542962)" fill="#7B5444"/><rect x="8.376356110937824" y="42.11506766220704" width="9" height="3.5" rx="1.5" transform="rotate(119.36812672730277 8.376356110937824 42.11506766220704)" fill="#fff"/><rect x="8.07026039308937" y="-40.87759691362117" width="9" height="3.5" rx="1.5" transform="rotate(116.07759540381875 8.07026039308937 -40.87759691362117)" fill="#F0DC9A"/><rect x="-34.996855020853445" y="-20.667871470192413" width="9" height="3.5" rx="1.5" transform="rotate(17.51821354134762 -34.996855020853445 -20.667871470192413)" fill="#7B5444"/><rect x="-6.9153426202128845" y="-46.213690510130846" width="9" height="3.5" rx="1.5" transform="rotate(74.09403481024228 -6.9153426202128845 -46.213690510130846)" fill="#7B5444"/><rect x="-44.80111963494294" y="-9.649834610260331" width="9" height="3.5" rx="1.5" transform="rotate(148.9697126564778 -44.80111963494294 -9.649834610260331)" fill="#B05A6E"/><rect x="-20.680517667508965" y="31.036483586905735" width="9" height="3.5" rx="1.5" transform="rotate(147.87294625421805 -20.680517667508965 31.036483586905735)" fill="#B05A6E"/><rect x="35.14359408775448" y="1.8905966412175934" width="9" height="3.5" rx="1.5" transform="rotate(86.98132051882676 35.14359408775448 1.8905966412175934)" fill="#F0DC9A"/><rect x="24.3188812175449" y="-46.39879719913023" width="9" height="3.5" rx="1.5" transform="rotate(89.71238949158098 24.3188812175449 -46.39879719913023)" fill="#F0DC9A"/><rect x="16.128105262148505" y="26.27423208912611" width="9" height="3.5" rx="1.5" transform="rotate(92.02229279982616 16.128105262148505 26.27423208912611)" fill="#7B5444"/><rect x="47.33795361558914" y="-30.125090061532106" width="9" height="3.5" rx="1.5" transform="rotate(19.46346279798874 47.33795361558914 -30.125090061532106)" fill="#F0DC9A"/><rect x="-10.10288101831729" y="-54.89394580253172" width="9" height="3.5" rx="1.5" transform="rotate(175.47665140670512 -10.10288101831729 -54.89394580253172)" fill="#A7B59A"/><rect x="-41.70227407217479" y="-3.883558079053759" width="9" height="3.5" rx="1.5" transform="rotate(80.28290636780997 -41.70227407217479 -3.883558079053759)" fill="#fff"/><rect x="46.580505526890896" y="-21.98675037527737" width="9" height="3.5" rx="1.5" transform="rotate(134.08643057391524 46.580505526890896 -21.98675037527737)" fill="#7B5444"/><rect x="-56.90662387967741" y="9.340106209557227" width="9" height="3.5" rx="1.5" transform="rotate(127.16383393245204 -56.90662387967741 9.340106209557227)" fill="#7B5444"/>
+    </g>
+</svg>

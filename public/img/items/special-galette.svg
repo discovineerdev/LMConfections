@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="special-galette">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF4EE"/>
+      <stop offset="1" stop-color="#EBD7CB"/>
+    </linearGradient>
+    <radialGradient id="plate" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F6E9E0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#7B5444" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <ellipse cx="200" cy="158" rx="150" ry="110" fill="url(#plate)" filter="url(#soft)"/>
+  <ellipse cx="200" cy="158" rx="150" ry="110" fill="none" stroke="#B9A395" stroke-opacity="0.35" stroke-width="2"/>
+  
+    <g transform="translate(200,172)">
+      <ellipse cx="0" cy="34" rx="98" ry="20" fill="#C9A793" opacity="0.3"/>
+      <path d="M0 -56 L84 -4 L52 56 L-52 56 L-84 -4 Z" fill="#C9905E" transform="scale(1.04)"/>
+      <circle r="58" fill="#F2D9A6"/>
+      <path d="M30 0 m-13 0 a13 9 0 0 1 26 0Z" fill="#C9905E" transform="rotate(0 30 0)"/><path d="M21.22164807501599 21.20475543316098 m-13 0 a13 9 0 0 1 26 0Z" fill="#C9905E" transform="rotate(44.745000000000005 21.22164807501599 21.20475543316098)"/><path d="M0.0238898013219979 29.99999048795504 m-13 0 a13 9 0 0 1 26 0Z" fill="#C9905E" transform="rotate(89.49000000000001 0.0238898013219979 29.99999048795504)"/><path d="M-21.187849344600156 21.23852725945297 m-13 0 a13 9 0 0 1 26 0Z" fill="#C9905E" transform="rotate(134.23499999999999 -21.187849344600156 21.23852725945297)"/><path d="M-29.999961951826187 0.04777958749460485 m-13 0 a13 9 0 0 1 26 0Z" fill="#C9905E" transform="rotate(178.98000000000002 -29.999961951826187 0.04777958749460485)"/><path d="M-21.255392975768185 -21.1709298200543 m-13 0 a13 9 0 0 1 26 0Z" fill="#C9905E" transform="rotate(223.72500000000002 -21.255392975768185 -21.1709298200543)"/><path d="M-0.07166934336844616 -29.99991439163154 m-13 0 a13 9 0 0 1 26 0Z" fill="#C9905E" transform="rotate(268.46999999999997 -0.07166934336844616 -29.99991439163154)"/><path d="M21.153996870252683 -21.2722452132665 m-13 0 a13 9 0 0 1 26 0Z" fill="#C9905E" transform="rotate(313.21500000000003 21.153996870252683 -21.2722452132665)"/>
+      <circle r="14" fill="#F0DC9A"/>
+    </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="cookie-choc">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF4EE"/>
+      <stop offset="1" stop-color="#EBD7CB"/>
+    </linearGradient>
+    <radialGradient id="plate" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F6E9E0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#7B5444" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <ellipse cx="200" cy="158" rx="150" ry="110" fill="url(#plate)" filter="url(#soft)"/>
+  <ellipse cx="200" cy="158" rx="150" ry="110" fill="none" stroke="#B9A395" stroke-opacity="0.35" stroke-width="2"/>
+  
+    <g transform="translate(200,170)">
+      
+        <g transform="translate(-58,12)">
+          <ellipse cx="0" cy="30" rx="46" ry="10" fill="#C9A793" opacity="0.3"/>
+          <circle r="42" fill="#C9905E"/>
+          <circle r="42" fill="#F2D9A6" opacity="0.25"/>
+          <circle cx="-5.489133172128182" cy="-9.753392319039161" r="6.984904899284297" fill="#5C3D31"/><circle cx="-25.414681475823834" cy="-13.774515007554083" r="4.46587190750037" fill="#5C3D31"/><circle cx="-2.3553815405648852" cy="-21.365192482309972" r="6.764267409811362" fill="#5C3D31"/><circle cx="-12.530254405879331" cy="-5.887607437630787" r="5.906983830101487" fill="#5C3D31"/><circle cx="-12.042052113567454" cy="-9.050530906339423" r="4.9301408531722055" fill="#5C3D31"/><circle cx="1.0365171354838287" cy="-6.742056481265563" r="4.775225189879652" fill="#5C3D31"/><circle cx="-7.968666093563896" cy="5.306489144916088" r="6.788314281380942" fill="#5C3D31"/>
+        </g>
+        <g transform="translate(42,18)">
+          <ellipse cx="0" cy="30" rx="46" ry="10" fill="#C9A793" opacity="0.3"/>
+          <circle r="42" fill="#C9905E"/>
+          <circle r="42" fill="#F2D9A6" opacity="0.25"/>
+          <circle cx="-4.109837680611142" cy="-9.474673106005163" r="5.755990523702196" fill="#5C3D31"/><circle cx="20.892892275051587" cy="15.301011922387367" r="6.598301325734829" fill="#5C3D31"/><circle cx="2.020901105884494" cy="-6.132478125937393" r="4.03394996132425" fill="#5C3D31"/><circle cx="-25.905778383117138" cy="-12.560299085198373" r="6.1803004264425265" fill="#5C3D31"/><circle cx="2.2900293552217033" cy="13.3466088763891" r="5.0054732999083535" fill="#5C3D31"/><circle cx="16.34052786446589" cy="-10.480472924218676" r="5.436789709885956" fill="#5C3D31"/><circle cx="-17.19278220961896" cy="-20.800863740363496" r="6.445843308777241" fill="#5C3D31"/>
+        </g>
+        <g transform="translate(-8,-12)">
+          <ellipse cx="0" cy="30" rx="46" ry="10" fill="#C9A793" opacity="0.3"/>
+          <circle r="42" fill="#C9905E"/>
+          <circle r="42" fill="#F2D9A6" opacity="0.25"/>
+          <circle cx="-10.860077837416428" cy="3.7654030696402465" r="6.199714900694099" fill="#5C3D31"/><circle cx="-1.9526101043411395" cy="3.4945804116125947" r="4.713782056309158" fill="#5C3D31"/><circle cx="-27.17988553159457" cy="1.8624516314523731" r="4.744105100067636" fill="#5C3D31"/><circle cx="22.753613038852954" cy="11.81795444897501" r="5.676913240459352" fill="#5C3D31"/><circle cx="11.338775778977647" cy="-3.9900091367124695" r="4.681466227701456" fill="#5C3D31"/><circle cx="0.2841771887987458" cy="0.9205820874622835" r="5.1059736239876345" fill="#5C3D31"/><circle cx="-1.0407160791897538" cy="5.341385128922402" r="4.977100573850484" fill="#5C3D31"/>
+        </g>
+    </g>
+</svg>

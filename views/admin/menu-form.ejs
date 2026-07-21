@@ -1,0 +1,77 @@
+<%- include('layout-head') %>
+
+<h1><%= title %></h1>
+<a href="/admin/menu" style="font-size:.9rem">← Back to menu</a>
+
+<div class="panel" style="margin-top:1.2rem">
+  <div class="panel-body">
+    <form method="POST" action="<%= action %>" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="form-grid">
+        <div class="field full">
+          <label>Name <span class="req">*</span></label>
+          <input type="text" name="name" value="<%= item.name || '' %>" required />
+        </div>
+        <div class="field full">
+          <label>Description</label>
+          <textarea name="description"><%= item.description || '' %></textarea>
+        </div>
+        <div class="field">
+          <label>Price (text)</label>
+          <input type="text" name="price" value="<%= item.price || '' %>" placeholder="e.g. $48 or $16 / dozen" />
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select name="category_id">
+            <option value="">— none —</option>
+            <% categories.forEach(function(c){ %>
+              <option value="<%= c.id %>" <%= item.category_id === c.id ? 'selected' : '' %>><%= c.name %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="field">
+          <label>Sort order</label>
+          <input type="number" name="sort_order" value="<%= item.sort_order || 0 %>" />
+          <div class="help">Lower numbers appear first.</div>
+        </div>
+        <div class="field">
+          <label>Special label</label>
+          <input type="text" name="special_label" value="<%= item.special_label || '' %>" placeholder="e.g. Holiday, Valentine's" />
+          <div class="help">Shown on the badge when featured.</div>
+        </div>
+        <div class="field full">
+          <label>Dietary tags</label>
+          <% var d=(item.dietary||'').split(',').map(function(x){return x.trim();}); %>
+          <div style="display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.92rem">
+            <label class="inline"><input type="checkbox" name="diet_gf" value="1" style="width:auto" <%= d.indexOf('gf')>=0?'checked':'' %>/> Gluten-free</label>
+            <label class="inline"><input type="checkbox" name="diet_v" value="1" style="width:auto" <%= d.indexOf('v')>=0?'checked':'' %>/> Vegan</label>
+            <label class="inline"><input type="checkbox" name="diet_nf" value="1" style="width:auto" <%= d.indexOf('nf')>=0?'checked':'' %>/> Nut-free</label>
+            <label class="inline"><input type="checkbox" name="diet_df" value="1" style="width:auto" <%= d.indexOf('df')>=0?'checked':'' %>/> Dairy-free</label>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Upload photo</label>
+          <input type="file" name="imageFile" accept="image/*" />
+          <div class="help">JPG, PNG, WEBP or GIF, up to 5MB. Leave empty to keep the current image.</div>
+        </div>
+        <div class="field full">
+          <label>…or illustration key / image path</label>
+          <input type="text" name="image" value="<%= item.image || '' %>" placeholder="e.g. cake-vanilla  or  /uploads/photo.jpg" />
+          <div class="help">Built-in illustrations: cake-vanilla, cake-chocolate, bread-sourdough, treat-macaron, special-heart, etc.</div>
+        </div>
+        <div class="field">
+          <label class="inline"><input type="checkbox" name="is_special" value="1" style="width:auto" <%= item.is_special ? 'checked' : '' %> /> Feature as a Special (shows on homepage)</label>
+        </div>
+        <div class="field">
+          <label class="inline"><input type="checkbox" name="is_available" value="1" style="width:auto" <%= (item.is_available === undefined || item.is_available) ? 'checked' : '' %> /> Available (visible on site)</label>
+        </div>
+      </div>
+      <div style="display:flex;gap:.7rem;margin-top:1rem">
+        <button type="submit" class="btn btn-primary">Save Item</button>
+        <a href="/admin/menu" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('layout-foot') %>

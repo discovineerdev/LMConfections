@@ -1,0 +1,112 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="section section-blush" style="padding-bottom:1.5rem">
+  <div class="container section-head reveal in">
+    <span class="eyebrow">Freshly baked</span>
+    <h1>Our Menu</h1>
+    <p>Everything is made to order in small batches. Prices are a guide — custom sizes and flavors are always welcome.</p>
+  </div>
+</section>
+
+<!-- Sticky filter / jump bar -->
+<div class="menu-filterbar" id="menuFilter">
+  <div class="container menu-filter-inner">
+    <div class="filter-group" data-filter-type="diet">
+      <button class="chip is-active" data-diet="all">All items</button>
+      <button class="chip" data-diet="gf">Gluten-free</button>
+      <button class="chip" data-diet="v">Vegan</button>
+      <button class="chip" data-diet="nf">Nut-free</button>
+      <button class="chip" data-diet="df">Dairy-free</button>
+    </div>
+    <div class="filter-jump">
+      <% if (specials && specials.length) { %><a href="#cat-specials" class="jump">Specials</a><% } %>
+      <% categories.forEach(function(cat){ if (cat.slug==='specials') return; %><a href="#cat-<%= cat.slug %>" class="jump"><%= cat.name %></a><% }); %>
+    </div>
+  </div>
+</div>
+
+<section class="section" style="padding-top:1.5rem">
+  <div class="container">
+
+    <% if (specials && specials.length) { %>
+    <div class="menu-cat" id="cat-specials">
+      <div class="menu-cat-head reveal"><h2>✨ Seasonal Specials</h2></div>
+      <div class="grid grid-3">
+        <% specials.forEach(function(item){ %>
+          <div class="filter-item" data-diet="<%= item.dietary || '' %>">
+            <%- include('partials/item-card', { item: item }) %>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+    <% } %>
+
+    <% categories.forEach(function(cat){ if (cat.slug === 'specials') return; %>
+      <div class="menu-cat" id="cat-<%= cat.slug %>">
+        <div class="menu-cat-head reveal"><h2><%= cat.name %></h2></div>
+        <div class="menu-grid">
+          <% cat.items.forEach(function(item){
+             var img = item.image ? (item.image.indexOf('/')===0 ? item.image : '/img/items/'+item.image+'.svg') : '/img/items/cake-vanilla.svg';
+          %>
+          <div class="m-item reveal filter-item" data-diet="<%= item.dietary || '' %>">
+            <img src="<%= img %>" alt="<%= item.name %>" loading="lazy" />
+            <div>
+              <div class="m-top">
+                <h4><%= item.name %><% if (item.sold_out) { %> <span class="badge-out">Sold out</span><% } %></h4>
+                <% if (item.price) { %><span class="price"><%= item.price %></span><% } %>
+              </div>
+              <%- include('partials/dietary', { dietary: item.dietary }) %>
+              <p><%= item.description %></p>
+              <% if (item.sold_out) { %><span style="font-size:.85rem;color:var(--muted)">Currently unavailable</span><% } else { %><a href="/order?item=<%= encodeURIComponent(item.name) %>" style="font-size:.85rem;font-weight:500">Request this →</a><% } %>
+            </div>
+          </div>
+          <% }); %>
+        </div>
+      </div>
+    <% }); %>
+
+    <p class="filter-empty" id="filterEmpty" hidden style="text-align:center;color:var(--muted);padding:2rem 0">No items match that filter. <button class="chip" onclick="window.__resetMenuFilter&&window.__resetMenuFilter()">Show all</button></p>
+
+    <div class="cta-band reveal" style="margin-top:1rem">
+      <h2>Don't see exactly what you want?</h2>
+      <p>We love a custom project. Tell us your vision and we'll bake something just for you.</p>
+      <a href="/order" class="btn btn-light">Start a Custom Request</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var bar=document.getElementById('menuFilter'); if(!bar) return;
+  var chips=bar.querySelectorAll('.chip[data-diet]');
+  var items=document.querySelectorAll('.filter-item');
+  var cats=document.querySelectorAll('.menu-cat');
+  var empty=document.getElementById('filterEmpty');
+  function apply(diet){
+    var anyVisible=false;
+    items.forEach(function(it){
+      var d=(it.getAttribute('data-diet')||'');
+      var show = diet==='all' || d.split(',').map(function(x){return x.trim();}).indexOf(diet)>=0;
+      it.style.display = show ? '' : 'none';
+      if(show) anyVisible=true;
+    });
+    // hide category headers that have no visible items
+    cats.forEach(function(cat){
+      var vis=cat.querySelectorAll('.filter-item:not([style*="display: none"])').length;
+      cat.style.display = vis>0 ? '' : 'none';
+    });
+    if(empty) empty.hidden = anyVisible;
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('is-active');});
+      c.classList.add('is-active');
+      apply(c.getAttribute('data-diet'));
+    });
+  });
+  window.__resetMenuFilter=function(){ chips.forEach(function(x){x.classList.remove('is-active');}); chips[0].classList.add('is-active'); apply('all'); };
+})();
+</script>
+
+<%- include('partials/footer') %>
